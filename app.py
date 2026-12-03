@@ -12,10 +12,12 @@ df = load_data()
 
 countries = sorted(df["country"].unique())
 decades   = sorted(df["decade"].unique())
+years     = sorted(df["year"].unique())
 
-col1, col2 = st.columns(2)
+col1, col2, col3 = st.columns(3)
 country = col1.selectbox("Country", countries)
 decade  = col2.selectbox("Decade", decades)
+year    = col3.selectbox("Year", years, index=len(years)-1)
 
 result = classify(df, country, decade)
 if "error" in result:
