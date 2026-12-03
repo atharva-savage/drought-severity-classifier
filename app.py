@@ -380,12 +380,13 @@ with tab2:
     fig_map.update_layout(
         paper_bgcolor="rgba(0,0,0,0)",
         font_color="#a0aec0", height=480,
-        geo=dict(bgcolor="rgba(0,0,0,0)",
-                 showframe=False,
-                 showcoastlines=True,
-                 coastlinecolor="rgba(255,255,255,0.1)",
-                 landcolor="rgba(255,255,255,0.05)",
-                 ),
+        geo=dict(
+            bgcolor="rgba(0,0,0,0)",
+            showframe=False,
+            showcoastlines=True,
+            coastlinecolor="rgba(255,255,255,0.1)",
+            landcolor="rgba(255,255,255,0.05)"
+        ),
         coloraxis_colorbar=dict(
             title="Index",
             tickfont=dict(color="#a0aec0"),
