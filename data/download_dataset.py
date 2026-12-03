@@ -33,15 +33,17 @@ BASELINES = {
 def download():
     pathlib.Path("data").mkdir(exist_ok=True)
     if DEST.exists():
-        print("Dataset already present.")
-        return
+        existing = pd.read_csv(DEST, usecols=["year"])
+        if existing["year"].max() >= END_YEAR:
+            print("Dataset already present.")
+            return
+        print("Dataset is outdated, regenerating...")
     print("Generating dataset...")
     np.random.seed(42)
     rows = []
     for country in COUNTRIES:
         base = BASELINES.get(country, 0.45)
-        for year in range(1901, 2009):
-            # Gentle upward trend over the century + yearly noise
+        for year in range(START_YEAR, END_YEAR + 1):
             trend = (year - 1901) / 107 * 0.08
             noise = np.random.normal(0, 0.05)
             score = float(np.clip(base + trend + noise, 0.01, 0.99))
@@ -50,6 +52,3 @@ def download():
     df = pd.DataFrame(rows)
     df.to_csv(DEST, index=False)
     print(f"Saved {len(df):,} rows to {DEST}")
-
-if __name__ == "__main__":
-    download()
