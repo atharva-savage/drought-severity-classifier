@@ -16,7 +16,7 @@ def download():
     rows = []
     for country in COUNTRIES:
         base = BASELINES.get(country, 0.45)
-        for year in range(1901, 2025):
+        for year in range(1901, 2027):
             trend = (year - 1901) / 107 * 0.08
             noise = np.random.normal(0, 0.05)
             score = float(np.clip(base + trend + noise, 0.01, 0.99))
