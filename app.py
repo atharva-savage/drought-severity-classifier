@@ -388,9 +388,8 @@ with tab2:
             landcolor="rgba(255,255,255,0.05)"
         ),
         coloraxis_colorbar=dict(
-            title="Index",
-            tickfont=dict(color="#a0aec0"),
-            titlefont=dict(color="#a0aec0")
+            title=dict(text="Index", font=dict(color="#a0aec0")),
+            tickfont=dict(color="#a0aec0")
         )
     )
     st.plotly_chart(fig_map, use_container_width=True)
