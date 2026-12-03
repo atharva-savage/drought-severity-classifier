@@ -1,6 +1,7 @@
 import pathlib, pandas as pd, numpy as np
 
 DEST = pathlib.Path("data/aqueduct_global_drought_severity.csv")
+START_YEAR, END_YEAR = 1901, 2024
 
 COUNTRIES = [
     "Afghanistan","Algeria","Angola","Argentina","Australia","Bangladesh",
