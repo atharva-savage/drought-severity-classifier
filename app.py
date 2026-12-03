@@ -385,8 +385,7 @@ with tab2:
                  showcoastlines=True,
                  coastlinecolor="rgba(255,255,255,0.1)",
                  landcolor="rgba(255,255,255,0.05)",
-                 showocean=True,
-                 oceancolor="rgba(13,17,23,0.8)"),
+                 ),
         coloraxis_colorbar=dict(
             title="Index",
             tickfont=dict(color="#a0aec0"),
